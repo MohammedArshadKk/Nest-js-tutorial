@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 
@@ -43,7 +43,10 @@ export class UserService {
             includeComments: includeComments === 'true',
         };
     }
-    createUser(createUserDto: CreateUserDto) {
+    createUser(createUserDto?: CreateUserDto) {
+        if (createUserDto?.age == null) {
+            throw new BadRequestException('age is required');
+        }
         return {
             message: 'User created successfully',
             data: createUserDto,
